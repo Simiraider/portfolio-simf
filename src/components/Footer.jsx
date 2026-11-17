@@ -8,24 +8,24 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#07090c] border-t border-white/5 py-12">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="text-center md:text-left">
-          <div className="text-white font-bold text-lg tracking-wider">
-            Simon Flomenboim<span className="text-blue-500">.</span>
+    <footer className="footer">
+      <div className="footer__container">
+        <div className="footer__info">
+          <div className="footer__name">
+            Simon Flomenboim<span className="footer__highlight">.</span>
           </div>
-          <p className="text-gray-400 text-xs mt-1">
+          <p className="footer__subtitle">
             Full Stack Developer & Futuro Ingeniero
           </p>
         </div>
 
-        <div className="flex items-center space-x-4">
+        <div className="footer__socials">
           <a
             href={portfolioConfig.socialLinks.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-colors"
+            className="footer__social-link"
           >
             <Linkedin size={16} />
           </a>
@@ -34,7 +34,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-colors"
+            className="footer__social-link"
           >
             <Github size={16} />
           </a>
@@ -43,10 +43,10 @@ export default function Footer() {
         <button
           onClick={scrollToTop}
           aria-label="Volver arriba"
-          className="flex items-center gap-2 text-xs text-gray-400 hover:text-white transition-colors"
+          className="footer__scroll-top"
         >
           <span>Volver arriba</span>
-          <div className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center">
+          <div className="footer__scroll-icon">
             <ArrowUp size={14} />
           </div>
         </button>

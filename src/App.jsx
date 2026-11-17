@@ -9,9 +9,9 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0a0c10] text-gray-100 flex flex-col font-sans">
+    <div className="portfolio">
       <Navbar />
-      <main className="flex-grow">
+      <main className="portfolio__main">
         <Hero />
         <Roles />
         <About />

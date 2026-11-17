@@ -30,13 +30,13 @@ export default function HireMe() {
 
 Me pongo en contacto a través de tu portfolio para presentarte una propuesta laboral / proyecto.
 
-📋 DATOS DE CONTACTO:
+DATOS DE CONTACTO:
 • Nombre / Empresa: ${formData.name}
 • Email de respuesta: ${formData.email}
 • Teléfono: ${formData.phone || 'No especificado'}
 • Rol / Servicio de interés: ${formData.roles || 'Desarrollo Full Stack'}
 
-📝 DETALLES DEL PROYECTO / REQUERIMIENTO:
+DETALLES DEL PROYECTO / REQUERIMIENTO:
 ${formData.projectDetails}
 
 ---------------------------------------
@@ -86,22 +86,20 @@ Enviado desde el portfolio de Simon Flomenboim.`;
   };
 
   return (
-    <section id="hire-me" className="py-24 relative bg-[#0b0d12] border-t border-white/5">
-      <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+    <section id="hire-me" className="hire-me">
+      <div className="hire-me__background" />
 
-      <div className="max-w-4xl mx-auto px-6 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Hire Me
-          </h2>
-          <div className="w-12 h-1 bg-blue-500 mx-auto rounded-full" />
+      <div className="hire-me__container">
+        <div className="hire-me__header">
+          <h2 className="hire-me__title">Hire Me</h2>
+          <div className="hire-me__title-underline" />
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            <div className="space-y-2">
-              <label htmlFor="name" className="block text-xs uppercase tracking-wider text-gray-400 font-semibold">
-                Name or company name <span className="text-blue-500">*</span>
+        <form onSubmit={handleSubmit} className="hire-me__form">
+          <div className="hire-me__form-grid">
+            <div className="hire-me__form-group">
+              <label htmlFor="name" className="hire-me__label">
+                Name or company name <span className="hire-me__required">*</span>
               </label>
               <input
                 type="text"
@@ -111,13 +109,13 @@ Enviado desde el portfolio de Simon Flomenboim.`;
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="Ej. Acme Corp o Juan Pérez"
-                className="w-full bg-transparent border-b border-white/20 pb-3 pt-1 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors text-base"
+                className="hire-me__input"
               />
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="email" className="block text-xs uppercase tracking-wider text-gray-400 font-semibold">
-                Email <span className="text-blue-500">*</span>
+            <div className="hire-me__form-group">
+              <label htmlFor="email" className="hire-me__label">
+                Email <span className="hire-me__required">*</span>
               </label>
               <input
                 type="email"
@@ -127,14 +125,14 @@ Enviado desde el portfolio de Simon Flomenboim.`;
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="ejemplo@correo.com"
-                className="w-full bg-transparent border-b border-white/20 pb-3 pt-1 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors text-base"
+                className="hire-me__input"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            <div className="space-y-2">
-              <label htmlFor="phone" className="block text-xs uppercase tracking-wider text-gray-400 font-semibold">
+          <div className="hire-me__form-grid">
+            <div className="hire-me__form-group">
+              <label htmlFor="phone" className="hire-me__label">
                 Phone Number
               </label>
               <input
@@ -144,12 +142,12 @@ Enviado desde el portfolio de Simon Flomenboim.`;
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="+54 9 11 ..."
-                className="w-full bg-transparent border-b border-white/20 pb-3 pt-1 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors text-base"
+                className="hire-me__input"
               />
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="roles" className="block text-xs uppercase tracking-wider text-gray-400 font-semibold">
+            <div className="hire-me__form-group">
+              <label htmlFor="roles" className="hire-me__label">
                 Role/s in question, Service of interest
               </label>
               <input
@@ -159,14 +157,14 @@ Enviado desde el portfolio de Simon Flomenboim.`;
                 value={formData.roles}
                 onChange={handleChange}
                 placeholder="Frontend, Backend, Full Stack, Game Dev..."
-                className="w-full bg-transparent border-b border-white/20 pb-3 pt-1 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors text-base"
+                className="hire-me__input"
               />
             </div>
           </div>
 
-          <div className="space-y-2">
-            <label htmlFor="projectDetails" className="block text-xs uppercase tracking-wider text-gray-400 font-semibold">
-              Project details, Work related issues, etc. <span className="text-blue-500">*</span>
+          <div className="hire-me__form-group">
+            <label htmlFor="projectDetails" className="hire-me__label">
+              Project details, Work related issues, etc. <span className="hire-me__required">*</span>
             </label>
             <textarea
               id="projectDetails"
@@ -176,45 +174,38 @@ Enviado desde el portfolio de Simon Flomenboim.`;
               value={formData.projectDetails}
               onChange={handleChange}
               placeholder="Describí los requerimientos del proyecto, objetivos, plazos estimados o cualquier consulta..."
-              className="w-full bg-transparent border border-white/10 rounded-xl p-4 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500 transition-colors text-base resize-none"
+              className="hire-me__textarea"
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+          <div className="hire-me__actions">
             <button
               type="button"
               onClick={copyDraftToClipboard}
-              className="text-xs text-gray-400 hover:text-white flex items-center gap-1.5 transition-colors order-2 sm:order-1"
+              className="hire-me__copy-button"
             >
               <Copy size={14} />
               <span>{copied ? '¡Borrador copiado al portapapeles!' : 'Copiar borrador de contratación'}</span>
             </button>
 
-            <div className="w-full sm:w-auto flex justify-end order-1 sm:order-2">
+            <div className="hire-me__submit">
               {status === 'idle' && (
-                <button
-                  type="submit"
-                  className="w-full sm:w-auto px-8 py-3.5 bg-white text-black font-bold text-sm rounded-lg hover:bg-gray-200 transition-all duration-200 shadow-md hover:scale-105"
-                >
+                <button type="submit" className="hire-me__submit-button">
                   Send
                 </button>
               )}
 
               {status === 'error' && (
-                <div
-                  className="w-full sm:w-auto px-6 py-3.5 bg-[#e11d48] text-white font-bold text-sm rounded-lg flex items-center justify-center gap-2 shadow-lg animate-shake"
-                >
+                <div className="hire-me__error">
                   <span>Error Sending</span>
-                  <X size={18} className="stroke-[3]" />
+                  <X size={18} />
                 </div>
               )}
 
               {status === 'sent' && (
-                <div
-                  className="w-full sm:w-auto px-6 py-3.5 bg-[#16a34a] text-white font-bold text-sm rounded-lg flex items-center justify-center gap-2 shadow-lg"
-                >
+                <div className="hire-me__success">
                   <span>Sent</span>
-                  <Check size={18} className="stroke-[3]" />
+                  <Check size={18} />
                 </div>
               )}
             </div>

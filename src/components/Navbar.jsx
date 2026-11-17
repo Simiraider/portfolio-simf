@@ -22,45 +22,25 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0d0f14]/90 backdrop-blur-md border-b border-white/5 py-4 shadow-xl shadow-black/40'
-          : 'bg-transparent py-6'
-      }`}
+      className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}
     >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-        <a
-          href="#home"
-          className="text-white font-bold text-lg tracking-wider hover:text-blue-400 transition-colors flex items-center gap-2"
-        >
-          <span className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
-          SF<span className="text-blue-500">.</span>
+      <div className="navbar__container">
+        <a href="#home" className="navbar__logo">
+          <span className="navbar__logo-dot"></span>
+          SF<span className="navbar__logo-highlight">.</span>
         </a>
 
-        <nav className="hidden md:flex items-center space-x-10">
+        <nav className="navbar__menu">
           {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-gray-300 hover:text-white font-medium text-sm transition-colors duration-200 hover:scale-105"
-            >
+            <a key={link.name} href={link.href} className="navbar__link">
               {link.name}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:block">
-          <a
-            href="#hire-me"
-            className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-6 py-2 rounded-full shadow-lg shadow-blue-600/30 hover:shadow-blue-500/50 hover:scale-105 transition-all duration-200"
-          >
-            Hire me
-          </a>
-        </div>
-
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-gray-300 hover:text-white p-2 rounded-lg"
+          className="navbar__toggle"
           aria-label="Toggle navigation menu"
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -68,13 +48,13 @@ export default function Navbar() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0d0f14]/95 backdrop-blur-lg border-b border-white/10 px-6 py-5 space-y-4">
+        <div className="navbar__mobile-menu">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-gray-300 hover:text-white font-medium text-base py-1"
+              className="navbar__mobile-link"
             >
               {link.name}
             </a>
@@ -82,7 +62,7 @@ export default function Navbar() {
           <a
             href="#hire-me"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-center bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md mt-4"
+            className="navbar__mobile-hire"
           >
             Hire me
           </a>
