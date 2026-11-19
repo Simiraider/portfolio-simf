@@ -11,9 +11,9 @@ export const portfolioConfig = {
   },
 
   stats: [
-    { value: "10+", label: "Projects Done" },
-    { value: "3000+", label: "Lines of Code" },
-    { value: "50M+", label: "Impact & Scale" },
+    { value: "10+", label: "Propuestas/Proyectos" },
+    { value: "3000+", label: "Horas de código" },
+    { value: "50M", label: "Líneas de código" },
   ],
 
   projects: [

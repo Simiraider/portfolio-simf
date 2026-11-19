@@ -1,14 +1,11 @@
 import React from 'react';
 import { Linkedin, Github } from 'lucide-react';
 import { portfolioConfig } from '../data/portfolioData';
-import fotoLanding1 from '../../images/fotolanding1.png';
+import fotoLanding1 from '../../images/fotolanding1-cut.png';
 
 export default function Hero() {
   return (
     <section id="home" className="hero">
-      <div className="hero__background hero__background--blue" />
-      <div className="hero__background hero__background--cyan" />
-
       <div className="hero__container">
         <div className="hero__grid">
           <div className="hero__content">
@@ -29,7 +26,7 @@ export default function Hero() {
                 aria-label="LinkedIn Profile"
                 className="hero__social-link"
               >
-                <Linkedin size={18} />
+                <Linkedin size={15} />
               </a>
               <a
                 href={portfolioConfig.socialLinks.github}
@@ -38,7 +35,7 @@ export default function Hero() {
                 aria-label="GitHub Profile"
                 className="hero__social-link"
               >
-                <Github size={18} />
+                <Github size={15} />
               </a>
             </div>
 

@@ -9,9 +9,9 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="portfolio">
+    <div className="site">
       <Navbar />
-      <main className="portfolio__main">
+      <main className="site__main">
         <Hero />
         <Roles />
         <About />

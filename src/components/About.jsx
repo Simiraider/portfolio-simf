@@ -1,6 +1,6 @@
 import React from 'react';
 import { portfolioConfig } from '../data/portfolioData';
-import fotoLanding2 from '../../images/fotolanding2.png';
+import fotoLanding2 from '../../images/fotolanding2-cut.png';
 
 export default function About() {
   return (
@@ -15,7 +15,7 @@ export default function About() {
               <div className="about__image">
                 <img
                   src={fotoLanding2}
-                  alt="About Simon Flomenboim"
+                  alt="Simon Flomenboim"
                   className="about__image-content"
                 />
               </div>
