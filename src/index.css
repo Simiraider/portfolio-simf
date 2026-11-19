@@ -21,7 +21,7 @@
   }
 
   body {
-    background-color: var(--page-bg);
+    background-color: var(--card-bg);
     color: var(--text);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -33,12 +33,9 @@
 }
 
 .site__main {
-  max-width: 1120px;
   margin: 0 auto;
-  padding: 76px 16px 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 /* ============ shared section shell ============ */
@@ -50,10 +47,10 @@
   position: relative;
   width: 100%;
   background-color: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 22px;
+  border: none;
+  border-radius: 0;
   overflow: hidden;
-  scroll-margin-top: 84px;
+  scroll-margin-top: 0;
 }
 
 /* ============ navbar ============ */
@@ -148,7 +145,7 @@
 /* ============ hero ============ */
 .hero {
   min-height: 580px;
-  padding: 7.5rem 3.5rem 3.5rem;
+  padding: 6rem 2rem;
   display: flex;
   align-items: center;
   background:
@@ -297,7 +294,7 @@
 
 /* ============ roles ============ */
 .roles {
-  padding: 4rem 3.5rem 4.5rem;
+  padding:4rem 2rem;
 }
 
 .roles__header {
@@ -368,7 +365,7 @@
 
 /* ============ about ============ */
 .about {
-  padding: 3.5rem;
+  padding: 4rem 2rem;
 }
 
 .about__background {
@@ -464,7 +461,7 @@
 
 /* ============ portfolio ============ */
 .portfolio {
-  padding: 3.5rem 2.5rem 3.75rem;
+  padding: 4rem 2rem;
 }
 
 .portfolio__container {
@@ -560,7 +557,7 @@
 
 /* ============ hire me ============ */
 .hire-me {
-  padding: 4rem 2.5rem 4.5rem;
+  padding: 4rem 2rem;
 }
 
 .hire-me__background {
@@ -883,16 +880,16 @@
   }
 
   .site__main {
-    padding: 68px 10px 10px;
+    padding: 0 10px;
     gap: 10px;
   }
 
   .hero,
-  .roles,
+  .role,
   .about,
   .portfolio,
   .hire-me {
-    border-radius: 18px;
+    padding: 3rem 1rem;
   }
 
   .hero {
